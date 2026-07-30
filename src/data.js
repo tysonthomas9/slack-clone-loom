@@ -24,6 +24,7 @@ export const users = [
   { id: "diego", name: "Diego Rivera", avatar: "DR" },
   { id: "nora", name: "Nora Williams", avatar: "NW" },
   { id: "sam", name: "Sam Patel", avatar: "SP" },
+  { id: "you", name: "you", avatar: "YO" },
 ];
 
 export const messages = [

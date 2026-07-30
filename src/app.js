@@ -1,5 +1,6 @@
 import { channels, messages, users } from "./data.js";
 import { createChannelState, visitChannel } from "./channel-state.js";
+import { appendMessage } from "./message-composer.js";
 import {
   buildMessageRows,
   formatMessageTime,
@@ -13,6 +14,8 @@ const channelList = document.querySelector("#channel-list");
 const channelName = document.querySelector("#channel-name");
 const channelDescription = document.querySelector("#channel-description");
 const messageList = document.querySelector("#message-list");
+const composer = document.querySelector(".composer");
+const messageInput = document.querySelector("#message-input");
 
 function renderChannels() {
   channelList.replaceChildren(
@@ -56,6 +59,7 @@ function renderMessages() {
 
   channelName.textContent = `# ${activeChannel.name}`;
   channelDescription.textContent = activeChannel.description;
+  messageInput.placeholder = `Message #${activeChannel.name}`;
   messageList.replaceChildren(
     ...buildMessageRows(activeMessages).map((row) => {
       if (row.type === "day-divider") {
@@ -108,6 +112,35 @@ function renderMessages() {
     }),
   );
 }
+
+function sendMessage() {
+  const updatedMessages = appendMessage(messages, {
+    channelId: channelState.activeChannelId,
+    text: messageInput.value,
+    timestamp: new Date().toISOString(),
+  });
+
+  if (updatedMessages === messages) {
+    return;
+  }
+
+  messages.push(updatedMessages.at(-1));
+  messageInput.value = "";
+  renderMessages();
+  messageList.scrollTop = messageList.scrollHeight;
+}
+
+composer.addEventListener("submit", (event) => {
+  event.preventDefault();
+  sendMessage();
+});
+
+messageInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
 
 renderChannels();
 renderMessages();
