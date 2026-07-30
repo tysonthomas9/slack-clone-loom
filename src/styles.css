@@ -59,6 +59,10 @@ textarea {
   cursor: pointer;
 }
 
+.sidebar-close {
+  display: none;
+}
+
 .sidebar h2 {
   margin: 24px 8px 8px;
   font-size: 0.85rem;
@@ -112,6 +116,10 @@ textarea {
 }
 
 .channel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   padding: 18px 32px 14px;
   border-bottom: 1px solid #ddd;
 }
@@ -121,10 +129,55 @@ textarea {
   font-size: 1.15rem;
 }
 
+.channel-heading {
+  min-width: 0;
+}
+
+.sidebar-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0 8px 0 0;
+  color: #1d1c1d;
+  vertical-align: middle;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.sidebar-toggle:hover,
+.sidebar-toggle:focus-visible {
+  background: #f1f1f1;
+}
+
 .channel-header p {
   margin: 5px 0 0;
   color: #616061;
   font-size: 0.9rem;
+}
+
+.channel-search {
+  min-width: min(260px, 42%);
+}
+
+.channel-search input {
+  width: 100%;
+  padding: 8px 10px;
+  color: #1d1c1d;
+  background: #fff;
+  border: 1px solid #868686;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.channel-search input:focus,
+.command-dialog input:focus {
+  border-color: #1264a3;
+  outline: 2px solid rgb(18 100 163 / 25%);
+  outline-offset: 1px;
 }
 
 .message-list {
@@ -185,6 +238,30 @@ textarea {
 
 .message.is-grouped p {
   margin-top: 0;
+}
+
+.message mark {
+  padding: 0 1px;
+  color: inherit;
+  background: #f8d24b;
+  border-radius: 2px;
+}
+
+.message-empty-state {
+  align-self: center;
+  margin: auto;
+  color: #616061;
+  text-align: center;
+}
+
+.message-empty-state h2 {
+  margin: 0;
+  color: #1d1c1d;
+  font-size: 1rem;
+}
+
+.message-empty-state p {
+  margin: 8px 0 0;
 }
 
 .day-divider {
@@ -352,22 +429,143 @@ textarea {
   border: 0;
 }
 
-@media (max-width: 640px) {
+.command-palette[hidden] {
+  display: none;
+}
+
+.command-palette {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  padding: 12vh 16px 16px;
+  place-items: start center;
+  background: rgb(29 28 29 / 45%);
+}
+
+.command-dialog {
+  width: min(560px, 100%);
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 28%);
+}
+
+.command-dialog h2 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+.command-dialog input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #868686;
+  border-radius: 5px;
+}
+
+.command-hint {
+  margin: 10px 0 4px;
+  color: #616061;
+  font-size: 0.78rem;
+}
+
+.command-results {
+  max-height: 300px;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.command-result,
+.command-empty {
+  width: 100%;
+  padding: 10px 12px;
+  color: #1d1c1d;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+
+.command-result {
+  cursor: pointer;
+}
+
+.command-result:hover,
+.command-result.is-selected {
+  color: #fff;
+  background: #1264a3;
+}
+
+.command-empty {
+  color: #616061;
+}
+
+@media (max-width: 719px) {
   .app-shell {
-    grid-template-columns: 170px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .app-shell.is-thread-open {
-    grid-template-columns: 0 minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .app-shell.is-thread-open .sidebar,
   .app-shell.is-thread-open .message-pane {
     display: none;
   }
 
+  .sidebar {
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(280px, calc(100vw - 48px));
+    overflow-y: auto;
+    box-shadow: 4px 0 16px rgb(0 0 0 / 25%);
+    transform: translateX(-105%);
+    transition: transform 160ms ease-in-out;
+    visibility: hidden;
+  }
+
+  .app-shell.is-sidebar-open .sidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebar-toggle {
+    display: inline-block;
+  }
+
+  .sidebar-close {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    margin-left: auto;
+    place-items: center;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .sidebar-close:hover,
+  .sidebar-close:focus-visible {
+    background: rgb(255 255 255 / 16%);
+  }
+
+  .channel-heading {
+    display: flex;
+    align-items: center;
+  }
+
   .thread-panel {
-    grid-column: 2;
+    grid-column: 1;
     min-height: 100vh;
   }
 
@@ -376,5 +574,15 @@ textarea {
   .composer {
     padding-right: 16px;
     padding-left: 16px;
+  }
+
+  .channel-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .channel-search {
+    width: 100%;
   }
 }
