@@ -3,16 +3,19 @@ export const channels = [
     id: "general",
     name: "general",
     description: "Company-wide announcements and discussion",
+    unreadCount: 0,
   },
   {
     id: "project-aurora",
     name: "project-aurora",
     description: "Planning and updates for Project Aurora",
+    unreadCount: 3,
   },
   {
     id: "random",
     name: "random",
     description: "A place for the fun stuff",
+    unreadCount: 5,
   },
 ];
 
@@ -24,6 +27,13 @@ export const users = [
 ];
 
 export const messages = [
+  {
+    id: "message-0",
+    channelId: "general",
+    userId: "maya",
+    text: "A reminder that the all-hands starts at 10:00 tomorrow.",
+    timestamp: "2026-07-29T16:45:00Z",
+  },
   {
     id: "message-1",
     channelId: "general",
@@ -53,11 +63,25 @@ export const messages = [
     timestamp: "2026-07-30T09:24:00Z",
   },
   {
+    id: "message-4a",
+    channelId: "general",
+    userId: "sam",
+    text: "I will share the Q&A notes afterward for anyone who cannot attend.",
+    timestamp: "2026-07-30T09:28:00Z",
+  },
+  {
     id: "message-5",
     channelId: "project-aurora",
     userId: "diego",
     text: "The first Aurora prototype is ready for review.",
     timestamp: "2026-07-29T14:02:00Z",
+  },
+  {
+    id: "message-5a",
+    channelId: "project-aurora",
+    userId: "diego",
+    text: "I added the review checklist to the prototype brief.",
+    timestamp: "2026-07-29T14:06:00Z",
   },
   {
     id: "message-6",
