@@ -1,6 +1,7 @@
 import { channels, messages, users } from "./data.js";
+import { createChannelState, visitChannel } from "./channel-state.js";
 
-const activeChannelId = "general";
+let channelState = createChannelState(channels, "general");
 
 const channelList = document.querySelector("#channel-list");
 const channelName = document.querySelector("#channel-name");
@@ -19,11 +20,31 @@ function renderChannels() {
     ...channels.map((channel) => {
       const item = document.createElement("li");
       const button = document.createElement("button");
+      const label = document.createElement("span");
+      const unreadCount = channelState.unreadCounts[channel.id];
 
       button.type = "button";
-      button.className = `channel-button${channel.id === activeChannelId ? " is-active" : ""}`;
-      button.textContent = `# ${channel.name}`;
-      button.setAttribute("aria-current", channel.id === activeChannelId ? "page" : "false");
+      button.className = `channel-button${channel.id === channelState.activeChannelId ? " is-active" : ""}`;
+      button.setAttribute("aria-current", channel.id === channelState.activeChannelId ? "page" : "false");
+      button.addEventListener("click", () => {
+        channelState = visitChannel(channelState, channel.id);
+        renderChannels();
+        renderMessages();
+      });
+
+      label.className = "channel-label";
+      label.textContent = `# ${channel.name}`;
+      button.append(label);
+
+      if (unreadCount > 0) {
+        const badge = document.createElement("span");
+
+        badge.className = "unread-badge";
+        badge.textContent = unreadCount;
+        badge.setAttribute("aria-label", `${unreadCount} unread messages`);
+        button.append(badge);
+      }
+
       item.append(button);
       return item;
     }),
@@ -31,8 +52,8 @@ function renderChannels() {
 }
 
 function renderMessages() {
-  const activeChannel = channels.find((channel) => channel.id === activeChannelId);
-  const activeMessages = messages.filter((message) => message.channelId === activeChannelId);
+  const activeChannel = channels.find((channel) => channel.id === channelState.activeChannelId);
+  const activeMessages = messages.filter((message) => message.channelId === channelState.activeChannelId);
 
   channelName.textContent = `# ${activeChannel.name}`;
   channelDescription.textContent = activeChannel.description;

@@ -3,16 +3,19 @@ export const channels = [
     id: "general",
     name: "general",
     description: "Company-wide announcements and discussion",
+    unreadCount: 0,
   },
   {
     id: "project-aurora",
     name: "project-aurora",
     description: "Planning and updates for Project Aurora",
+    unreadCount: 3,
   },
   {
     id: "random",
     name: "random",
     description: "A place for the fun stuff",
+    unreadCount: 5,
   },
 ];
 
