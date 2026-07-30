@@ -24,6 +24,7 @@ export const users = [
   { id: "diego", name: "Diego Rivera", avatar: "DR" },
   { id: "nora", name: "Nora Williams", avatar: "NW" },
   { id: "sam", name: "Sam Patel", avatar: "SP" },
+  { id: "you", name: "you", avatar: "YO" },
 ];
 
 export const messages = [
@@ -33,6 +34,7 @@ export const messages = [
     userId: "maya",
     text: "A reminder that the all-hands starts at 10:00 tomorrow.",
     timestamp: "2026-07-29T16:45:00Z",
+    replies: [],
   },
   {
     id: "message-1",
@@ -40,6 +42,20 @@ export const messages = [
     userId: "maya",
     text: "Good morning, everyone! The all-hands notes are ready.",
     timestamp: "2026-07-30T09:00:00Z",
+    replies: [
+      {
+        id: "reply-message-1-1",
+        userId: "diego",
+        text: "Thanks for pulling these together. The action items are especially helpful.",
+        timestamp: "2026-07-30T09:04:00Z",
+      },
+      {
+        id: "reply-message-1-2",
+        userId: "maya",
+        text: "Glad to hear it! I will keep the document updated as questions come in.",
+        timestamp: "2026-07-30T09:07:00Z",
+      },
+    ],
   },
   {
     id: "message-2",
@@ -47,6 +63,7 @@ export const messages = [
     userId: "diego",
     text: "Thanks, Maya. I added the recording link to the agenda.",
     timestamp: "2026-07-30T09:08:00Z",
+    replies: [],
   },
   {
     id: "message-3",
@@ -54,6 +71,7 @@ export const messages = [
     userId: "nora",
     text: "Welcome to our two newest teammates!",
     timestamp: "2026-07-30T09:15:00Z",
+    replies: [],
   },
   {
     id: "message-4",
@@ -61,6 +79,7 @@ export const messages = [
     userId: "sam",
     text: "I will host a short onboarding Q&A tomorrow at 10:00.",
     timestamp: "2026-07-30T09:24:00Z",
+    replies: [],
   },
   {
     id: "message-4a",
@@ -68,6 +87,7 @@ export const messages = [
     userId: "sam",
     text: "I will share the Q&A notes afterward for anyone who cannot attend.",
     timestamp: "2026-07-30T09:28:00Z",
+    replies: [],
   },
   {
     id: "message-5",
@@ -75,6 +95,20 @@ export const messages = [
     userId: "diego",
     text: "The first Aurora prototype is ready for review.",
     timestamp: "2026-07-29T14:02:00Z",
+    replies: [
+      {
+        id: "reply-message-5-1",
+        userId: "nora",
+        text: "I will review the interaction flow this afternoon.",
+        timestamp: "2026-07-29T14:12:00Z",
+      },
+      {
+        id: "reply-message-5-2",
+        userId: "sam",
+        text: "I am checking the API handoff against the checklist now.",
+        timestamp: "2026-07-29T14:18:00Z",
+      },
+    ],
   },
   {
     id: "message-5a",
@@ -82,6 +116,7 @@ export const messages = [
     userId: "diego",
     text: "I added the review checklist to the prototype brief.",
     timestamp: "2026-07-29T14:06:00Z",
+    replies: [],
   },
   {
     id: "message-6",
@@ -89,6 +124,7 @@ export const messages = [
     userId: "maya",
     text: "Great work. I will collect feedback in the design document.",
     timestamp: "2026-07-29T14:20:00Z",
+    replies: [],
   },
   {
     id: "message-7",
@@ -96,6 +132,7 @@ export const messages = [
     userId: "sam",
     text: "The API contract is still on track for Friday.",
     timestamp: "2026-07-29T14:42:00Z",
+    replies: [],
   },
   {
     id: "message-8",
@@ -103,6 +140,7 @@ export const messages = [
     userId: "nora",
     text: "What is everyone listening to while they work today?",
     timestamp: "2026-07-30T11:05:00Z",
+    replies: [],
   },
   {
     id: "message-9",
@@ -110,6 +148,7 @@ export const messages = [
     userId: "sam",
     text: "A very energetic playlist that keeps getting more dramatic.",
     timestamp: "2026-07-30T11:11:00Z",
+    replies: [],
   },
   {
     id: "message-10",
@@ -117,5 +156,6 @@ export const messages = [
     userId: "maya",
     text: "Sharing a few pictures from the team lunch in a moment!",
     timestamp: "2026-07-30T11:19:00Z",
+    replies: [],
   },
 ];

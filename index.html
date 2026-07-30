@@ -27,10 +27,24 @@
         <section id="message-list" class="message-list" aria-label="Messages"></section>
         <form class="composer" aria-label="Message composer">
           <label class="sr-only" for="message-input">Message</label>
-          <input id="message-input" type="text" placeholder="Message this channel" />
+          <textarea id="message-input" rows="1" placeholder="Message #general"></textarea>
           <button type="submit">Send</button>
         </form>
       </main>
+
+      <aside id="thread-panel" class="thread-panel" aria-labelledby="thread-title" hidden>
+        <header class="thread-header">
+          <h2 id="thread-title">Thread</h2>
+          <button id="close-thread" type="button" class="close-thread-button" aria-label="Close thread">×</button>
+        </header>
+        <section id="thread-parent" class="thread-parent" aria-label="Parent message"></section>
+        <section id="thread-replies" class="thread-replies" aria-label="Thread replies"></section>
+        <form class="thread-composer" aria-label="Thread reply composer">
+          <label class="sr-only" for="thread-reply-input">Reply</label>
+          <textarea id="thread-reply-input" rows="1" placeholder="Reply to thread"></textarea>
+          <button type="submit">Reply</button>
+        </form>
+      </aside>
     </div>
 
     <script type="module" src="src/app.js"></script>
