@@ -28,7 +28,23 @@ test("each message references an existing channel and user", () => {
     assert.equal(typeof message.id, "string");
     assert.equal(typeof message.text, "string");
     assert.equal(typeof message.timestamp, "string");
+    assert.ok(Array.isArray(message.replies));
     assert.ok(channelIds.has(message.channelId));
     assert.ok(userIds.has(message.userId));
+  }
+});
+
+test("seed data includes two threaded conversations", () => {
+  const threadedMessages = messages.filter((message) => message.replies.length > 0);
+  const userIds = new Set(users.map((user) => user.id));
+
+  assert.equal(threadedMessages.length, 2);
+  for (const message of threadedMessages) {
+    for (const reply of message.replies) {
+      assert.equal(typeof reply.id, "string");
+      assert.equal(typeof reply.text, "string");
+      assert.equal(typeof reply.timestamp, "string");
+      assert.ok(userIds.has(reply.userId));
+    }
   }
 });

@@ -29,6 +29,7 @@ test("appendMessage adds a current-user message without mutating the existing li
       userId: "you",
       text: "A new message",
       timestamp: "2026-07-30T12:34:56.000Z",
+      replies: [],
     },
   ]);
 });
