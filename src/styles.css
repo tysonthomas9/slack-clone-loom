@@ -112,6 +112,10 @@ textarea {
 }
 
 .channel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   padding: 18px 32px 14px;
   border-bottom: 1px solid #ddd;
 }
@@ -125,6 +129,27 @@ textarea {
   margin: 5px 0 0;
   color: #616061;
   font-size: 0.9rem;
+}
+
+.channel-search {
+  min-width: min(260px, 42%);
+}
+
+.channel-search input {
+  width: 100%;
+  padding: 8px 10px;
+  color: #1d1c1d;
+  background: #fff;
+  border: 1px solid #868686;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.channel-search input:focus,
+.command-dialog input:focus {
+  border-color: #1264a3;
+  outline: 2px solid rgb(18 100 163 / 25%);
+  outline-offset: 1px;
 }
 
 .message-list {
@@ -185,6 +210,20 @@ textarea {
 
 .message.is-grouped p {
   margin-top: 0;
+}
+
+.message mark {
+  padding: 0 1px;
+  color: inherit;
+  background: #f8d24b;
+  border-radius: 2px;
+}
+
+.message-search-empty {
+  align-self: center;
+  margin: auto;
+  color: #616061;
+  text-align: center;
 }
 
 .day-divider {
@@ -352,6 +391,79 @@ textarea {
   border: 0;
 }
 
+.command-palette[hidden] {
+  display: none;
+}
+
+.command-palette {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  padding: 12vh 16px 16px;
+  place-items: start center;
+  background: rgb(29 28 29 / 45%);
+}
+
+.command-dialog {
+  width: min(560px, 100%);
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 28%);
+}
+
+.command-dialog h2 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+.command-dialog input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #868686;
+  border-radius: 5px;
+}
+
+.command-hint {
+  margin: 10px 0 4px;
+  color: #616061;
+  font-size: 0.78rem;
+}
+
+.command-results {
+  max-height: 300px;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.command-result,
+.command-empty {
+  width: 100%;
+  padding: 10px 12px;
+  color: #1d1c1d;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+
+.command-result {
+  cursor: pointer;
+}
+
+.command-result:hover,
+.command-result.is-selected {
+  color: #fff;
+  background: #1264a3;
+}
+
+.command-empty {
+  color: #616061;
+}
+
 @media (max-width: 640px) {
   .app-shell {
     grid-template-columns: 170px minmax(0, 1fr);
@@ -376,5 +488,15 @@ textarea {
   .composer {
     padding-right: 16px;
     padding-left: 16px;
+  }
+
+  .channel-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .channel-search {
+    width: 100%;
   }
 }

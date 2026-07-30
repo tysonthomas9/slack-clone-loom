@@ -21,8 +21,14 @@
 
       <main class="message-pane">
         <header class="channel-header">
-          <h1 id="channel-name"></h1>
-          <p id="channel-description"></p>
+          <div class="channel-heading">
+            <h1 id="channel-name"></h1>
+            <p id="channel-description"></p>
+          </div>
+          <div class="channel-search" role="search">
+            <label class="sr-only" for="message-search">Search messages in this channel</label>
+            <input id="message-search" type="search" placeholder="Search this channel" autocomplete="off" />
+          </div>
         </header>
         <section id="message-list" class="message-list" aria-label="Messages"></section>
         <form class="composer" aria-label="Message composer">
@@ -45,6 +51,25 @@
           <button type="submit">Reply</button>
         </form>
       </aside>
+    </div>
+
+    <div id="command-palette" class="command-palette" hidden>
+      <section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="command-title">
+        <h2 id="command-title">Jump to a channel</h2>
+        <label class="sr-only" for="command-palette-input">Find a channel</label>
+        <input
+          id="command-palette-input"
+          type="text"
+          placeholder="Search channels..."
+          role="combobox"
+          aria-autocomplete="list"
+          aria-controls="command-results"
+          aria-expanded="false"
+          autocomplete="off"
+        />
+        <p id="command-hint" class="command-hint">Use ↑ ↓ to select and Enter to jump</p>
+        <ul id="command-results" class="command-results" role="listbox" aria-label="Matching channels"></ul>
+      </section>
     </div>
 
     <script type="module" src="src/app.js"></script>
