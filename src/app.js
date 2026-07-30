@@ -28,6 +28,8 @@ let commandSelectedIndex = 0;
 
 const appShell = document.querySelector(".app-shell");
 const channelList = document.querySelector("#channel-list");
+const sidebarToggle = document.querySelector("#sidebar-toggle");
+const sidebarClose = document.querySelector("#sidebar-close");
 const channelName = document.querySelector("#channel-name");
 const channelDescription = document.querySelector("#channel-description");
 const messageList = document.querySelector("#message-list");
@@ -47,8 +49,25 @@ const commandResults = document.querySelector("#command-results");
 function activateChannel(channelId) {
   channelState = visitChannel(channelState, channelId);
   closeThread({ restoreFocus: false });
+  closeSidebar();
   renderChannels();
   renderMessages();
+}
+
+function isMobileLayout() {
+  return window.matchMedia("(max-width: 719px)").matches;
+}
+
+function setSidebarOpen(isOpen) {
+  const shouldOpen = isOpen && isMobileLayout();
+
+  appShell.classList.toggle("is-sidebar-open", shouldOpen);
+  sidebarToggle.setAttribute("aria-expanded", String(shouldOpen));
+  sidebarToggle.setAttribute("aria-label", shouldOpen ? "Close channel navigation" : "Open channel navigation");
+}
+
+function closeSidebar() {
+  setSidebarOpen(false);
 }
 
 function renderChannels() {
@@ -166,11 +185,19 @@ function renderMessages() {
   channelDescription.textContent = activeChannel.description;
   messageInput.placeholder = `Message #${activeChannel.name}`;
 
-  if (filteredMessages.length === 0 && searchQuery.trim()) {
-    const emptyState = document.createElement("p");
+  if (filteredMessages.length === 0) {
+    const emptyState = document.createElement("div");
+    const emptyTitle = document.createElement("h2");
+    const emptyMessage = document.createElement("p");
 
-    emptyState.className = "message-search-empty";
-    emptyState.textContent = `No messages match “${searchQuery.trim()}”.`;
+    emptyState.className = searchQuery.trim()
+      ? "message-empty-state message-search-empty"
+      : "message-empty-state message-channel-empty";
+    emptyTitle.textContent = searchQuery.trim() ? "No matching messages" : `Welcome to #${activeChannel.name}`;
+    emptyMessage.textContent = searchQuery.trim()
+      ? `No messages match “${searchQuery.trim()}”. Try a different search.`
+      : "This channel does not have any messages yet. Start the conversation below.";
+    emptyState.append(emptyTitle, emptyMessage);
     messageList.replaceChildren(emptyState);
     return;
   }
@@ -374,6 +401,12 @@ threadReplyInput.addEventListener("keydown", (event) => {
 
 closeThreadButton.addEventListener("click", closeThread);
 
+sidebarToggle.addEventListener("click", () => {
+  setSidebarOpen(!appShell.classList.contains("is-sidebar-open"));
+});
+
+sidebarClose.addEventListener("click", closeSidebar);
+
 commandPaletteInput.addEventListener("input", () => {
   commandSelectedIndex = 0;
   renderCommandResults();
@@ -406,8 +439,16 @@ document.addEventListener("keydown", (event) => {
     openCommandPalette();
   } else if (event.key === "Escape" && isCommandPaletteOpen()) {
     closeCommandPalette();
+  } else if (event.key === "Escape" && appShell.classList.contains("is-sidebar-open")) {
+    closeSidebar();
   } else if (event.key === "Escape" && activeThreadId) {
     closeThread();
+  }
+});
+
+window.addEventListener("resize", () => {
+  if (!isMobileLayout()) {
+    closeSidebar();
   }
 });
 

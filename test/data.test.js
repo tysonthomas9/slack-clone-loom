@@ -7,9 +7,9 @@ test("seed data contains channels, users, and messages", () => {
   assert.ok(Array.isArray(channels));
   assert.ok(Array.isArray(users));
   assert.ok(Array.isArray(messages));
-  assert.ok(channels.length > 0);
-  assert.ok(users.length > 0);
-  assert.ok(messages.length > 0);
+  assert.equal(channels.length, 5);
+  assert.equal(users.length, 6);
+  assert.equal(messages.length, 30);
 });
 
 test("each channel includes a non-negative unread count", () => {
