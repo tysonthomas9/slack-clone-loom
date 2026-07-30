@@ -1,0 +1,198 @@
+:root {
+  color: #1d1c1d;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f8f8f8;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  padding: 18px 12px;
+  color: #f7f2f8;
+  background: #3f0e40;
+}
+
+.workspace-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 22px;
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
+  font-size: 1.1rem;
+}
+
+.new-message-button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+  color: #3f0e40;
+  background: #fff;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sidebar h2 {
+  margin: 24px 8px 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.channel-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.channel-button {
+  width: 100%;
+  padding: 7px 8px;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.channel-button:hover,
+.channel-button.is-active {
+  background: #1264a3;
+}
+
+.message-pane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 100vh;
+  background: #fff;
+}
+
+.channel-header {
+  padding: 18px 32px 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+.channel-header h1 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.channel-header p {
+  margin: 5px 0 0;
+  color: #616061;
+  font-size: 0.9rem;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 32px;
+  overflow-y: auto;
+}
+
+.message {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #fff;
+  background: #1264a3;
+  border-radius: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.message-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.message time {
+  color: #616061;
+  font-size: 0.75rem;
+}
+
+.message p {
+  margin: 3px 0 0;
+  line-height: 1.45;
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  padding: 16px 32px 24px;
+}
+
+.composer input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px 12px;
+  border: 1px solid #868686;
+  border-radius: 6px;
+}
+
+.composer button {
+  padding: 10px 18px;
+  color: #fff;
+  background: #007a5a;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+
+  .channel-header,
+  .message-list,
+  .composer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
