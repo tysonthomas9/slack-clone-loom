@@ -8,9 +8,10 @@
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar" aria-label="Workspace navigation">
+      <aside id="workspace-sidebar" class="sidebar" aria-label="Workspace navigation">
         <div class="workspace-header">
           <strong>Acme Workspace</strong>
+          <button id="sidebar-close" type="button" class="sidebar-close" aria-label="Close channel navigation">×</button>
           <button type="button" class="new-message-button" aria-label="New message">✎</button>
         </div>
         <nav aria-label="Channels">
@@ -22,6 +23,14 @@
       <main class="message-pane">
         <header class="channel-header">
           <div class="channel-heading">
+            <button
+              id="sidebar-toggle"
+              type="button"
+              class="sidebar-toggle"
+              aria-label="Open channel navigation"
+              aria-controls="workspace-sidebar"
+              aria-expanded="false"
+            >☰</button>
             <h1 id="channel-name"></h1>
             <p id="channel-description"></p>
           </div>
