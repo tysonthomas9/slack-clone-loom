@@ -1,5 +1,11 @@
 import { channels, messages, users } from "./data.js";
 import { createChannelState, visitChannel } from "./channel-state.js";
+import {
+  buildMessageRows,
+  formatMessageTime,
+  getAvatarColor,
+  getAvatarInitials,
+} from "./message-formatting.js";
 
 let channelState = createChannelState(channels, "general");
 
@@ -7,13 +13,6 @@ const channelList = document.querySelector("#channel-list");
 const channelName = document.querySelector("#channel-name");
 const channelDescription = document.querySelector("#channel-description");
 const messageList = document.querySelector("#message-list");
-
-function formatTime(timestamp) {
-  return new Intl.DateTimeFormat("en", {
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(new Date(timestamp));
-}
 
 function renderChannels() {
   channelList.replaceChildren(
@@ -58,28 +57,53 @@ function renderMessages() {
   channelName.textContent = `# ${activeChannel.name}`;
   channelDescription.textContent = activeChannel.description;
   messageList.replaceChildren(
-    ...activeMessages.map((message) => {
+    ...buildMessageRows(activeMessages).map((row) => {
+      if (row.type === "day-divider") {
+        const divider = document.createElement("div");
+        const label = document.createElement("span");
+
+        divider.className = "day-divider";
+        divider.setAttribute("role", "separator");
+        divider.setAttribute("aria-label", row.label);
+        label.textContent = row.label;
+        divider.append(label);
+        return divider;
+      }
+
+      const { message, isGrouped } = row;
       const user = users.find((candidate) => candidate.id === message.userId);
       const article = document.createElement("article");
-      const avatar = document.createElement("div");
       const content = document.createElement("div");
-      const meta = document.createElement("div");
-      const author = document.createElement("strong");
       const time = document.createElement("time");
       const text = document.createElement("p");
 
-      article.className = "message";
-      avatar.className = "avatar";
-      avatar.textContent = user.avatar;
-      meta.className = "message-meta";
-      author.textContent = user.name;
+      article.className = `message${isGrouped ? " is-grouped" : ""}`;
       time.dateTime = message.timestamp;
-      time.textContent = formatTime(message.timestamp);
+      time.textContent = formatMessageTime(message.timestamp);
       text.textContent = message.text;
 
-      meta.append(author, time);
-      content.append(meta, text);
-      article.append(avatar, content);
+      if (isGrouped) {
+        time.className = "message-group-time";
+        time.setAttribute("aria-label", `Sent at ${time.textContent}`);
+        content.append(text);
+        article.append(time, content);
+      } else {
+        const avatar = document.createElement("div");
+        const meta = document.createElement("div");
+        const author = document.createElement("strong");
+
+        avatar.className = "avatar";
+        avatar.textContent = getAvatarInitials(user.name);
+        avatar.style.setProperty("--avatar-color", getAvatarColor(user.id));
+        avatar.setAttribute("role", "img");
+        avatar.setAttribute("aria-label", `${user.name} avatar`);
+        meta.className = "message-meta";
+        author.textContent = user.name;
+        content.append(meta, text);
+        meta.append(author, time);
+        article.append(avatar, content);
+      }
+
       return article;
     }),
   );
