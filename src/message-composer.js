@@ -15,6 +15,7 @@ export function appendMessage(messages, { channelId, text, timestamp, userId = "
       userId,
       text,
       timestamp,
+      replies: [],
     },
   ];
 }
